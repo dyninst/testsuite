@@ -32,7 +32,6 @@ my %args = (
 	'ntestjobs'            => 1,
 	'nompthreads'          => 2,
 	'single-stepping'      => 0,
-	'sterile'              => 1,
 	'hostname'             => undef,
 	'debug-mode'           => 0,         # undocumented debug mode
 	'limit'                => undef,     # change group limit
@@ -59,9 +58,8 @@ sub parse {
 		'dyninst-cmake-args=s', 'cmake=s',       'testsuite-cmake-args=s', 'build-tests!',
 		'run-tests!',           'tests!',        'njobs=i',                'quiet',
 		'purge',                'help',          'restart=s',              'limit=i',
-		'ntestjobs=i',          'nompthreads=i', 'single-stepping',        'sterile!',
-		'hostname=s',           'debug-mode',    'root=s',                 'replay!',
-		'only-config'
+		'ntestjobs=i',          'nompthreads=i', 'single-stepping',        'hostname=s',
+		'debug-mode',           'root=s',        'replay!',                'only-config'
 	) or pod2usage(-input => pod_where({ -inc => 1 }, __PACKAGE__), -exitval => 2);
 
 	# --no-tests is an alias for "--no-build-tests --no-run-tests"
@@ -122,7 +120,6 @@ build [options]
    --ntestjobs             Number of tests to run in parallel (default: 1)
    --nompthreads           Number of OpenMP threads to use for parallel parsing when running tests (default: 2)
    --single-stepping       Run the tests one at a time (i.e., not in 'group' mode) (default: no)
-   --[no-]sterile          Use a sterile build- don't download dependencies (default: yes)
    --hostname              Override the hostname provided by `uname`
    --limit=n               Change group test limit in testsuite.
    --root=dir              Set name/ID of root of test directory
