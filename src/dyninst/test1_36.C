@@ -156,7 +156,7 @@ test_results_t test1_36_Mutator::indirect_call() {
 
   auto *callees = found_funcs[0]->findPoint(BPatch_subroutine);
 
-  const std::array<std::string, 5> expected_callees{"malloc", "strncpy", "toupper", "strncpy", "free"};
+  const std::array<std::string, 4> expected_callees{"malloc", "toupper", "tolower", "free"};
 
   if (!callees) {
     logerror("No call sites found in '%s'; expected %u\n", funcName, expected_callees.size());
