@@ -30,7 +30,6 @@
 #include "mutatee_util.h"
 #include "solo_mutatee_boilerplate.h"
 #include <stdlib.h>
-#include <string.h>
 #include <ctype.h>
 
 /* group_mutatee_boilerplate.c is prepended to this file by the make system */
@@ -75,10 +74,13 @@ volatile char test1_36_indirect_call_array[20];
 void test1_36_indirect_call() {
   const size_t len = sizeof(test1_36_indirect_call_array);
   char *x = (char *)malloc(len);
-  strncpy(x, (char*)test1_36_indirect_call_array, len - 1U);
+  // The callees must not be IFUNCs (strncpy, memcpy and most string functions
+  // of glibc are): a call to one is bound to an implementation that may have
+  // no symbol, so the name of its callee depends on the libc.
   for(unsigned i=0U; i<len; i++)
-	  x[i] = toupper(x[i]);
-  strncpy((char*)test1_36_indirect_call_array, x, len - 1U);
+	  x[i] = toupper(test1_36_indirect_call_array[i]);
+  for(unsigned i=0U; i<len; i++)
+	  test1_36_indirect_call_array[i] = tolower(x[i]);
   free(x);
 }
 
