@@ -4,6 +4,8 @@ on:
   pull_request:
      branches:
         - master
+  workflow_dispatch:
+
 jobs:
 
   # Don't run the check if the PR is a draft
