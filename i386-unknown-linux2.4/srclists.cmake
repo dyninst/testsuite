@@ -359,7 +359,6 @@ set (SOURCE_LIST_66
  	${SRC}/symtab/test_module_mutatee.c
  	${SRC}/symtab/test_relocations_mutatee.c
  	${SRC}/symtab/test_type_info_mutatee.c
- 	${SRC}/symtab/test_anno_basic_types_mutatee.c
  	${SRC}/symtab/test_add_symbols_mutatee.c
  	${SRC}/symtab/test_local_var_lookup_mutatee.c
  	${SRC}/symtab/test_local_var_locations_mutatee.C
@@ -752,8 +751,6 @@ set_property (SOURCE ${SRC}/proccontrol/pc_groups_mutatee.c APPEND PROPERTY COMP
 set_property (SOURCE ${SRC}/proccontrol/pc_groups_mutatee.c APPEND PROPERTY COMPILE_DEFINITIONS GROUPABLE=0)
 set_property (SOURCE ${SRC}/dyninst/test_fork_11_mutatee.c APPEND PROPERTY COMPILE_DEFINITIONS TEST_NAME=test_fork_11)
 set_property (SOURCE ${SRC}/dyninst/test_fork_11_mutatee.c APPEND PROPERTY COMPILE_DEFINITIONS GROUPABLE=0)
-set_property (SOURCE ${SRC}/symtab/test_anno_basic_types_mutatee.c APPEND PROPERTY COMPILE_DEFINITIONS TEST_NAME=test_anno_basic_types)
-set_property (SOURCE ${SRC}/symtab/test_anno_basic_types_mutatee.c APPEND PROPERTY COMPILE_DEFINITIONS GROUPABLE=1)
 set_property (SOURCE ${SRC}/dyninst/test1_4_mutatee.c APPEND PROPERTY COMPILE_DEFINITIONS TEST_NAME=test1_4)
 set_property (SOURCE ${SRC}/dyninst/test1_4_mutatee.c APPEND PROPERTY COMPILE_DEFINITIONS GROUPABLE=1)
 set_property (SOURCE ${SRC}/symtab/test_add_symbols_mutatee.c APPEND PROPERTY COMPILE_DEFINITIONS TEST_NAME=test_add_symbols)

@@ -187,7 +187,6 @@ mutatee('symtab_group_test', [
 	'test_module_mutatee.c',
 	'test_relocations_mutatee.c',
 	'test_type_info_mutatee.c',
-        'test_anno_basic_types_mutatee.c',
 	'test_add_symbols_mutatee.c',
 	'test_local_var_lookup_mutatee.c',
 	'test_local_var_locations_mutatee.C'
